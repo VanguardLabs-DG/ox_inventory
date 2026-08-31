@@ -345,12 +345,17 @@ lib.callback.register('ox_inventory:buyLicense', function(source, id)
 end)
 
 lib.callback.register('ox_inventory:getItemCount', function(source, item, metadata, target)
-	local inventory = target and Inventory(target) or Inventory(source)
+	-- Client callbacks must not be usable to inspect another player's or stash's inventory.
+	if target and target ~= source then return end
+
+	local inventory = Inventory(source)
 	return (inventory and Inventory.GetItemCount(inventory, item, metadata, true))
 end)
 
 lib.callback.register('ox_inventory:getInventory', function(source, id)
-	local inventory = Inventory(id or source)
+	if id and id ~= source then return end
+
+	local inventory = Inventory(source)
 	return inventory and {
 		id = inventory.id,
 		label = inventory.label,

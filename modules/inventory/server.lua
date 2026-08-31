@@ -1482,15 +1482,6 @@ function Inventory.CanSwapItem(inv, firstItem, firstItemCount, testItem, testIte
 end
 exports('CanSwapItem', Inventory.CanSwapItem)
 
----Mostly for internal use, but deprecated.
----@param name string
----@param count number
----@param metadata { [string]: any }
----@param slot number
-RegisterServerEvent('ox_inventory:removeItem', function(name, count, metadata, slot)
-	Inventory.RemoveItem(source, name, count, metadata, slot)
-end)
-
 Inventory.Drops = {}
 
 ---@param prefix string?
